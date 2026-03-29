@@ -1,0 +1,15 @@
+---
+Astro.cache.set({ maxAge: 60, swr: 10, tags: ["cache-test"] });
+
+await new Promise((resolve) => setTimeout(resolve, 2000));
+
+const renderedAt = new Date().toISOString();
+---
+
+<html>
+  <body>
+    <h1>Cache test</h1>
+    <p>Rendered at: {renderedAt}</p>
+    <p>Second request should return X-Cache-Status: HIT</p>
+  </body>
+</html>
